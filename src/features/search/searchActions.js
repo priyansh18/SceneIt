@@ -19,12 +19,19 @@ export const clearSearch = () => ({
 });
 
 export const searchMovies = (query, page = 1) => async (dispatch) => {
+  if (!query || query.trim().length < 3) {
+    dispatch({
+      type: SEARCH_FAILURE,
+      payload: "Please enter at least 3 characters to search.",
+    });
+    return;
+  }
   if (page === 1) {
     dispatch({ type: SEARCH_REQUEST });
   }
   try {
     const res = await axios.get(
-      `https://www.omdbapi.com/?apikey=${apikey}&s=${query}&page=${page}`
+      `https://www.omdbapi.com/?apikey=${apikey}&s=${query.trim()}&page=${page}`
     );
     if (res.data.Response === "True") {
       if (page === 1) {

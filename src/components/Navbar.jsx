@@ -1,26 +1,13 @@
-import React, { useState } from "react";
-import { Link, NavLink, useHistory } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { searchMovies, setQuery } from "../features/search/searchActions";
+import React from "react";
+import { Link, NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
-  const [text, setText] = useState("");
-  const history = useHistory();
-  const dispatch = useDispatch();
   const likesCount = Object.keys(useSelector((s) => s.likes.items)).length;
   const wishlistCount = Object.keys(useSelector((s) => s.wishlist.items)).length;
   const watchlistCount = Object.values(useSelector((s) => s.watchlist.items)).filter(
     (i) => i.status !== "watched"
   ).length;
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    if (!text.trim()) return;
-    dispatch(setQuery(text));
-    dispatch(searchMovies(text));
-    history.push(`/search?q=${encodeURIComponent(text)}`);
-    setText("");
-  };
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
@@ -37,16 +24,12 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="mainNav">
-          <form className="form-inline mx-auto nav-search-form" onSubmit={onSubmit}>
-            <input
-              type="text"
-              className="form-control nav-search-input"
-              placeholder="Search movies..."
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-            />
-          </form>
-          <ul className="navbar-nav">
+          <ul className="navbar-nav ml-auto">
+            <li className="nav-item">
+              <NavLink className="nav-link" exact to="/">
+                <i className="fas fa-search mr-1"></i> Search
+              </NavLink>
+            </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/likes">
                 <i className="fas fa-heart"></i>
