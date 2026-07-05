@@ -2,7 +2,7 @@
 
 A movie discovery platform to search movies, explore full cast, and plan what to watch next.
 
-**Live:** [sceneit-priyanshsinghal.vercel.app](https://sceneit-priyanshsinghal.vercel.app/)
+**Live:** [sceneit.priyanshsinghal.com](https://sceneit.priyanshsinghal.com)
 
 ![SceneIt Homepage](screenshots/homepage.png)
 
